@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CartView: View {
     @Binding var orderedCoffees: [Coffee]
+    @State private var showAlert: Bool = false
     
     private var subtotal: Double {
         orderedCoffees.reduce(0) { partial, item in
@@ -102,7 +103,7 @@ struct CartView: View {
                     }
                     Section {
                         Button {
-                            
+                            showAlert = true
                         } label: {
                             Text("Place Order")
                                 .frame(maxWidth: .infinity, alignment: .center)
@@ -125,6 +126,13 @@ struct CartView: View {
                 Image(systemName: "cart")
                     .badge(orderedCoffees.count)
             }
+        }
+        .alert("Order Placed", isPresented: $showAlert) {
+            Button("OK") {
+                orderedCoffees = []
+            }
+        } message: {
+            Text("Thank you for ordering from Roasting Plant Coffee")
         }
     }
     
