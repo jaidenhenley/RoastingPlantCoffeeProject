@@ -12,6 +12,9 @@ struct ContentView: View {
     @State private var searchResults = ""
     @State private var isSearching = false
     @State private var searchText = ""
+    @State private var orderedCoffees: [Coffee] = []
+    
+    
     
     var whenSearching: [Coffee] {
         if searchResults.isEmpty {
@@ -58,7 +61,7 @@ struct ContentView: View {
                 HStack {
                     ForEach(whenSearching, id: \.name) { Coffee in
                         NavigationLink {
-                            CustomizationView(coffee: Coffee,)
+                            CustomizationView(coffee: Coffee, orderedCoffees: $orderedCoffees)
                                 .navigationTitle("\(Coffee.name)")
                                 .toolbar {
                                     ToolbarItem(placement: .navigationBarTrailing) {
@@ -86,12 +89,11 @@ struct ContentView: View {
                     .bold()
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding()
-                
                 ScrollView(.horizontal) {
                     HStack {
                         ForEach(whenSearching, id: \.name) { Coffee in
                             NavigationLink {
-                                CustomizationView(coffee: Coffee,)
+                                CustomizationView(coffee: Coffee, orderedCoffees: $orderedCoffees)
                                     .navigationTitle("\(Coffee.name)")
                                     .toolbar {
                                         ToolbarItem(placement: .navigationBarTrailing) {
@@ -113,9 +115,27 @@ struct ContentView: View {
                         }
                     }
                 }
+                .toolbar {
+                    ToolbarItem(placement: .secondaryAction) {
+                        Button("Reset Cart", systemImage: "arrow.counterclockwise") {
+                            orderedCoffees = []
+                        }
+                    }
+                    
+                    ToolbarItem(placement: .primaryAction) {
+                        NavigationLink {
+                            CartView(orderedCoffees: $orderedCoffees)
+                        } label: {
+                            Image(systemName: "cart")
+                                .badge(orderedCoffees.count)
+                        }
+                    }
+                    
+                }
                 
             }
         .searchable(text: $searchResults, placement: .sidebar)
+    
         }
     }
         
@@ -124,4 +144,3 @@ struct ContentView: View {
         ContentView()
     }
     
-

@@ -8,6 +8,7 @@
 import Foundation
 
 struct Coffee: Hashable {
+    
     var name: String
     var assetName: String
     var iced: Bool = false
@@ -17,6 +18,7 @@ struct Coffee: Hashable {
     var specialRequests: String?
     var customerName: String?
     var coffeeType: CoffeeType = .espresso
+    
     
     
     
@@ -65,9 +67,7 @@ struct Coffee: Hashable {
     
     func calculateFinalPrice() -> Double {  // calculating the final price of the drink including tax
         let drinkPrice = calculateDrinkPrice()
-        let taxPrice = calculateTaxPrice()
-        
-        return (drinkPrice + taxPrice)
+        return (drinkPrice)
     }
 }
 

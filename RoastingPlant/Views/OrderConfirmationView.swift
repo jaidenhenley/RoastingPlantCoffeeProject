@@ -9,15 +9,16 @@ import SwiftUI
 
 struct OrderConfirmationView: View {
     let coffee: Coffee
-    @State private var showingAlert = false
     @State var customerName: String
     @Environment(\.dismiss) private var dismiss
+    
+    @Binding var orderedCoffees: [Coffee]
     
     var body: some View {
         
         NavigationStack {
             VStack {
-            
+                
                 if let customerName = coffee.customerName {
                     Text("Thanks \(customerName) for your order!")
                         .padding(.horizontal)
@@ -56,7 +57,7 @@ struct OrderConfirmationView: View {
                         if coffee.milkPrice() == 0 {
                             VStack {
                                 Text("$\(coffee.basePrice(), specifier: "%.2f")")
-
+                                
                             }
                             .padding(.horizontal)
                         } else {
@@ -67,7 +68,7 @@ struct OrderConfirmationView: View {
                             }
                             .padding(.horizontal)
                         }
-                     
+                        
                     }
                     
                 } else {
@@ -91,7 +92,7 @@ struct OrderConfirmationView: View {
                         if coffee.milkPrice() == 0 {
                             VStack {
                                 Text("$\(coffee.basePrice(), specifier: "%.2f")")
-
+                                
                             }
                             .padding(.horizontal)
                         } else {
@@ -102,7 +103,7 @@ struct OrderConfirmationView: View {
                             }
                             .padding(.horizontal)
                         }
-
+                        
                         
                     }
                 }
@@ -126,50 +127,13 @@ struct OrderConfirmationView: View {
                     .padding(.horizontal)
                     .font(.caption)
                 
-                Text("Order Total     $\(coffee.calculateFinalPrice(), specifier: "%.2f")")                .frame(maxWidth: .infinity, alignment: .trailing)
+                Text("Drink Total     $\(coffee.calculateFinalPrice() * 1.06, specifier: "%.2f")")                .frame(maxWidth: .infinity, alignment: .trailing)
                     .padding(8)
                     .font(.title3)
                 
-                VStack {
-                    Divider()
-                        .frame(height: 0.7)
-                        .overlay(.black.opacity(0.6))
-                    
-                    
-                    HStack {
-                        VStack {
-                            Text("Payment Method")
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            
-                            Text("Pay in store")
-                                .font(.caption)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            
-                        }
-                        .padding(15)
-                        
-                        Button {
-                            
-                        } label: {
-                            // Label containing the SF Symbol
-                            Label("", systemImage: "chevron.right")
-                                .buttonStyle(.glassProminent)
-                                .tint(.black)
-                                
-                        }
-                    }
-                    .padding()
-                    
-                    
-                    
-                    Divider()
-                        .frame(height: 0.7)
-                        .overlay(.black.opacity(0.6))
-                }
-                
             }
-            .navigationTitle("Confirm Order")
-                .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Add to Order")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button {
@@ -185,31 +149,29 @@ struct OrderConfirmationView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
-                        showingAlert = true
+                        addToOrder()
+                        dismiss()
                     } label: {
                         // Label containing the SF Symbol
                         Label("Settings", systemImage: "checkmark")
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(.blue)
-                 
+                    
                 }
             }
         }
-        .alert("Your order will be ready soon!", isPresented: $showingAlert) {
-                 Button("Okay") {
-                     dismiss()
-                 }
-             } message: {
-                 Text("Thank you for ordering from Roasting Plant Coffee!")
-             }
         
         Spacer()
         
     }
+    
+    func addToOrder() {
+        orderedCoffees.append(coffee)
+    }
 }
 
     #Preview {
-        OrderConfirmationView(coffee: Coffee(name: "Latte", assetName: "Latte", iced: true), customerName: "Jaiden")
+        OrderConfirmationView(coffee: Coffee(name: "Latte", assetName: "Latte", iced: true), customerName: "Jaiden", orderedCoffees: .constant([Coffee(name: "Example", assetName: "example", iced: false, sugar: 2, size: .Small, milkType: .Almond, specialRequests: nil, customerName: nil, coffeeType: .espresso)]))
     }
 
