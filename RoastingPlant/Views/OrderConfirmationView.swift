@@ -13,6 +13,8 @@ struct OrderConfirmationView: View {
     @State var customerName: String
     @Environment(\.dismiss) private var dismiss
     
+    @Binding var orderedCoffees: [Coffee]
+    
     var body: some View {
         
         NavigationStack {
@@ -168,7 +170,7 @@ struct OrderConfirmationView: View {
                 }
                 
             }
-            .navigationTitle("Confirm Order")
+            .navigationTitle("Review Drink")
                 .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
@@ -185,6 +187,7 @@ struct OrderConfirmationView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
+                        addToOrder()
                         showingAlert = true
                     } label: {
                         // Label containing the SF Symbol
@@ -207,9 +210,13 @@ struct OrderConfirmationView: View {
         Spacer()
         
     }
+    
+    func addToOrder() {
+        orderedCoffees.append(coffee)
+    }
 }
 
     #Preview {
-        OrderConfirmationView(coffee: Coffee(name: "Latte", assetName: "Latte", iced: true), customerName: "Jaiden")
+        OrderConfirmationView(coffee: Coffee(name: "Latte", assetName: "Latte", iced: true), customerName: "Jaiden", orderedCoffees: .constant([Coffee(name: "Example", assetName: "example", iced: false, sugar: 2, size: .Small, milkType: .Almond, specialRequests: nil, customerName: nil, coffeeType: .espresso)]))
     }
 

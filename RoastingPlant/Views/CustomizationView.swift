@@ -14,6 +14,7 @@ struct CustomizationView: View {
     @State var showingSheet: Bool = false
     
     @State var coffee: Coffee
+    @Binding var orderedCoffees: [Coffee]
     @State private var customerName: String = ""
     @State private var sRequests: String = ""
     
@@ -90,7 +91,7 @@ struct CustomizationView: View {
             }
             
             
-            Button("Order") {
+            Button("Add") {
                 
                 updateOrder()
                 showingSheet.toggle()
@@ -116,10 +117,12 @@ struct CustomizationView: View {
             
         }
         .sheet(isPresented: $showingSheet) {
-
-                OrderConfirmationView(coffee: coffee, customerName: customerName)
-            
-         
+            OrderConfirmationView(
+                coffee: coffee,
+                customerName: customerName,
+                orderedCoffees: $orderedCoffees
+            )
+            .presentationDetents([.medium])
         }
             
         
@@ -136,5 +139,6 @@ struct CustomizationView: View {
 }
 
 #Preview {
-    CustomizationView(coffee: Coffee(name: "Latte", assetName: "Latte"))
+    CustomizationView(coffee: Coffee(name: "Latte", assetName: "Latte"), orderedCoffees: .constant([Coffee(name: "Example", assetName: "example", iced: false, sugar: 2, size: .Small, milkType: .Almond, specialRequests: nil, customerName: nil, coffeeType: .espresso)]))
 }
+
