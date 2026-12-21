@@ -2,6 +2,12 @@
 
 Mobile ordering app for a local Detroit coffee shop. Browse the menu, customize your drink, review it in a confirmation sheet, and add it to a cart with itemized pricing and tax. My first solo iOS project, built in a month.
 
+<p>
+  <img src="docs/screenshots/menu.jpg" alt="Menu split into espresso and drip coffee" width="200">
+  <img src="docs/screenshots/customize.jpg" alt="Drink customization screen" width="200">
+  <img src="docs/screenshots/cart.jpg" alt="Cart with itemized pricing and tax" width="200">
+</p>
+
 ## Stack
 
 Swift, SwiftUI
@@ -44,4 +50,4 @@ Open RoastingPlant.xcodeproj in Xcode and run on a physical device or Simulator.
 
 ## Developer
 
-Jaiden Henley | [Portfolio](https://jaidenhenley.github.io/JaidenHenleyPort/) | [LinkedIn](https://www.linkedin.com/in/jaiden-henley) | [jaidenhenleydev@gmail.com](mailto:jaidenhenleydev@gmail.com)
+Jaiden Henley | [Portfolio](https://jaidenhenley.com) | [LinkedIn](https://www.linkedin.com/in/jaiden-henley) | [jaidenhenleydev@gmail.com](mailto:jaidenhenleydev@gmail.com)
